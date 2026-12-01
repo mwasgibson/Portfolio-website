@@ -34,8 +34,8 @@ Use this skill for visual and interaction work in the Gibson.dev portfolio. The 
 - Preserve clear hierarchy and a readable text measure. Avoid equal-weight sections and repetitive card grids.
 - Cards group related content; they are not default wrappers. Never nest cards.
 - Use borders and tonal surfaces for depth. Reserve shadows for floating controls.
-- Do not add heading gradients, decorative glows, gratuitous glass effects, or decorative icon tiles.
-- Do not add hover lift, pointer sway, scaling, bounce, or image zoom. The user explicitly prefers still surfaces. Hover may communicate state through color only.
+- Do not add heading gradients, decorative glows, generic space artwork, gratuitous glass effects, or decorative icon tiles.
+- Do not add hover lift, pointer sway, scaling, bounce, or image zoom. The user explicitly prefers still surfaces. Hover may communicate state through color only.\n- A deliberate homepage orbit animation is an explicit exception: it must rotate around the portrait in the plane of the screen and stop under `prefers-reduced-motion`.
 - Keep motion purposeful and respect `prefers-reduced-motion`.
 - Maintain visible focus, semantic headings, labelled controls, keyboard operation, and usable touch targets.
 
