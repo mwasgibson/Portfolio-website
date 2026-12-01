@@ -333,7 +333,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .home-project-link:focus-visible,.home-research-link:focus-visible{outline:3px solid #93c5fd;outline-offset:4px}
 .card-link-cue{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:1.25rem;color:#93c5fd;font-size:.88rem;font-weight:600}
 .card-link-cue>span{font-size:1.2rem}
-.project-card-link{color:inherit;text-decoration:none;cursor:pointer;transition:border-color var(--transition),background var(--transition)}
+.project-card-link{display:block;color:inherit;text-decoration:none;cursor:pointer;transition:border-color var(--transition),background var(--transition)}
 .project-card-link:hover{border-color:rgba(147,197,253,.42);background:var(--surface-raised)}
 .project-card-link:focus-visible{outline:3px solid #93c5fd;outline-offset:4px}
 .projects-grid>.project-card-link{display:flex;flex-direction:column;align-items:flex-start;height:100%}
