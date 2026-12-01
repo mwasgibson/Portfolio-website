@@ -162,3 +162,18 @@ The shared desktop container was expanded from 1160px to a fluid layout capped a
 Paragraph widths remain intentionally constrained for readability; the goal is to use the page canvas for layout, grids, and grouped content, not to stretch every text line across the screen. Existing page copy and project details were not changed.
 
 Source-level changes only. Rendered browser checks at wide desktop, standard laptop, tablet, and mobile widths are still required before merging.
+
+
+## Homepage hero implementation · 1 December 2026
+
+The homepage hero has been rebuilt around the requested portrait-and-orbit concept:
+
+- The portrait is now the dominant centred element, enlarged and edge-masked to blend into the architectural background without a frame.
+- “Hi, I'm Gibson” follows the elliptical SVG path and rotates around the portrait in the plane of the screen. The portrait is layered above the orbit.
+- The separate visible name/intro block has been removed. The typing line sits directly beneath the portrait.
+- The existing focus ticker continues moving right-to-left indefinitely.
+- The architectural SVG replaces the generic space-style backdrop and keeps the central composition relatively quiet.
+- The Projects page now uses full-card links for entries with known repository destinations; the featured Shea and SCAAI collaboration cards are also full-card links. The IoT DDoS entry remains informational because no destination is defined.
+- The Featured Research card links to the EpiPredict Kenya AI repository. Research-interest cards remain informational because they do not have distinct destinations.
+
+The existing portrait asset path and all factual project descriptions have been preserved. No new achievements or project destinations were invented. Source-level checks are recorded in the PR; rendered browser QA is still needed at desktop, tablet, and mobile sizes.
