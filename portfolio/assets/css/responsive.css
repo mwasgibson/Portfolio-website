@@ -14,6 +14,7 @@
 
 @media (max-width: 900px) {
   :root { --nav-height: 76px; }
+  main > .section:first-child { padding-top: calc(var(--nav-height) + 1.5rem); }
   .navbar { padding-block: .7rem; }
   .nav-links { display: none; }
   .mobile-menu-btn { display: inline-grid; place-items: center; }
