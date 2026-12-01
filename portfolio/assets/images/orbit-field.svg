@@ -1,16 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" fill="none">
-<defs>
- <linearGradient id="field" x1="900" y1="0" x2="900" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#111827"/><stop offset=".55" stop-color="#0B1220"/><stop offset="1" stop-color="#09090B"/></linearGradient>
- <radialGradient id="halo" cx="0" cy="0" r="1" gradientTransform="matrix(0 530 -820 0 900 480)" gradientUnits="userSpaceOnUse"><stop stop-color="#1D4ED8" stop-opacity=".23"/><stop offset=".58" stop-color="#1E40AF" stop-opacity=".08"/><stop offset="1" stop-color="#09090B" stop-opacity="0"/></radialGradient>
- <linearGradient id="line" x1="170" y1="190" x2="1600" y2="910" gradientUnits="userSpaceOnUse"><stop stop-color="#60A5FA" stop-opacity=".2"/><stop offset=".5" stop-color="#93C5FD" stop-opacity=".04"/><stop offset="1" stop-color="#D97706" stop-opacity=".16"/></linearGradient>
- <filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="55"/></filter>
-</defs>
-<path fill="url(#field)" d="M0 0h1800v1100H0z"/><path fill="url(#halo)" d="M0 0h1800v1100H0z"/>
-<ellipse cx="900" cy="470" rx="510" ry="290" fill="#2563EB" fill-opacity=".12" filter="url(#blur)"/>
-<g stroke="url(#line)" stroke-width="1.2">
-<path d="M-120 640C180 360 420 260 720 350s510 360 850 190 390-280 430-310"/><path d="M-130 700C180 420 430 330 730 420s500 350 840 190 390-260 440-300"/><path d="M-140 760C180 490 440 400 740 490s490 340 830 190 390-250 450-290"/><path d="M-150 820C180 560 450 470 750 560s480 330 820 190 390-240 460-280"/><path d="M-160 880C180 630 460 540 760 630s470 320 810 190 390-230 470-270"/>
-</g>
-<g stroke="#93C5FD" stroke-opacity=".1"><circle cx="900" cy="480" r="380"/><circle cx="900" cy="480" r="450" stroke-dasharray="2 12"/><circle cx="900" cy="480" r="520" stroke-dasharray="1 16"/></g>
-<g fill="#BFDBFE"><circle cx="290" cy="280" r="2" fill-opacity=".65"/><circle cx="1470" cy="250" r="2.5" fill-opacity=".55"/><circle cx="1540" cy="760" r="2" fill-opacity=".4"/><circle cx="380" cy="860" r="1.8" fill-opacity=".4"/><circle cx="1180" cy="140" r="1.5" fill-opacity=".5"/></g>
-<path d="M0 950c310-120 540-120 820-20s620 120 980-30v200H0V950Z" fill="#09090B" fill-opacity=".72"/>
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1800" y2="1100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D1118"/>
+      <stop offset=".52" stop-color="#09090B"/>
+      <stop offset="1" stop-color="#0B1018"/>
+    </linearGradient>
+    <linearGradient id="left-plane" x1="0" y1="0" x2="650" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172233" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#101720" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="right-plane" x1="1800" y1="50" x2="1220" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#17263A" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#0B1119" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="edge-blue" x1="130" y1="0" x2="560" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#60A5FA" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#60A5FA" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge-amber" x1="1700" y1="160" x2="1370" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D97706" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#D97706" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="micro-grid" width="44" height="44" patternUnits="userSpaceOnUse">
+      <path d="M44 0H0V44" stroke="#9FB4D0" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .12"/>
+      </feComponentTransfer>
+    </filter>
+    <mask id="edge-fade">
+      <linearGradient id="fade" x1="0" y1="0" x2="1800" y2="0" gradientUnits="userSpaceOnUse">
+        <stop stop-color="white"/>
+        <stop offset=".34" stop-color="black"/>
+        <stop offset=".68" stop-color="black"/>
+        <stop offset="1" stop-color="white"/>
+      </linearGradient>
+      <path fill="url(#fade)" d="M0 0h1800v1100H0z"/>
+    </mask>
+  </defs>
+
+  <path fill="url(#base)" d="M0 0h1800v1100H0z"/>
+
+  <!-- Broad architectural planes frame the centre without competing with the portrait. -->
+  <path d="M0 0h620L480 190 365 470 270 760 0 920V0Z" fill="url(#left-plane)"/>
+  <path d="M1800 0h-520l120 205 105 270 100 285 195 160V0Z" fill="url(#right-plane)"/>
+  <path d="M0 1100V930l300-170 290-90 250 85 260-20 250-120 450 145v340H0Z" fill="#0D131C" fill-opacity=".38"/>
+
+  <!-- Structural seams and measured edge details. -->
+  <g stroke-width="1">
+    <path d="M620 0 480 190 365 470 270 760 0 920" stroke="url(#edge-blue)"/>
+    <path d="M1280 0 1400 205 1505 475 1605 760 1800 920" stroke="url(#edge-amber)"/>
+    <path d="M0 920 300 750 590 660 840 745" stroke="#8EA6C6" stroke-opacity=".11"/>
+    <path d="M960 745 1220 725 1470 605 1800 715" stroke="#8EA6C6" stroke-opacity=".09"/>
+    <path d="M0 1010 330 820 610 740" stroke="#8EA6C6" stroke-opacity=".07"/>
+    <path d="M1190 800 1480 690 1800 820" stroke="#8EA6C6" stroke-opacity=".07"/>
+    <path d="M130 0V250M174 0V198M1670 0V250M1626 0V198" stroke="#9FB4D0" stroke-opacity=".07"/>
+  </g>
+
+  <!-- Fine grid is confined to the outer planes. -->
+  <g mask="url(#edge-fade)" opacity=".55">
+    <path d="M0 0h1800v1100H0z" fill="url(#micro-grid)"/>
+  </g>
+
+  <!-- Sparse alignment marks, deliberately not a star field. -->
+  <g stroke="#93C5FD" stroke-opacity=".22" stroke-width="1">
+    <path d="M92 284h38m-19-19v38M1708 318h-38m19-19v38"/>
+    <path d="M145 864h64M145 876h34M1655 850h-64M1655 862h-34"/>
+  </g>
+  <path d="M1530 188h92" stroke="#D97706" stroke-opacity=".32" stroke-width="2"/>
+  <path d="M178 208h74" stroke="#60A5FA" stroke-opacity=".32" stroke-width="2"/>
+
+  <!-- Restrained surface grain. -->
+  <path d="M0 0h1800v1100H0z" filter="url(#grain)" opacity=".16"/>
 </svg>

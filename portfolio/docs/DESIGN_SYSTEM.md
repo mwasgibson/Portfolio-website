@@ -96,7 +96,7 @@ The palette is dark and cool, with blue reserved for primary actions, active nav
 ## Layout
 
 - Main content container is fluid on desktop, capped at 1680px, with side gutters that scale with the viewport. This lets section grids and project layouts use the available canvas instead of sitting in a narrow central column.
-- Desktop uses a two-column homepage hero, two-column project cards, and context-specific grids for About, Journey, and Contact.
+- The homepage uses a centred portrait composition with a rotating elliptical identity ring, a short typing line beneath the portrait, and a continuous right-to-left focus ticker. Project and featured-research cards are full-card links when a verified destination exists. Inner pages use context-specific grids for Projects, About, Journey, and Contact.
 - Inner pages begin with a clear title or hero, followed by grouped content sections.
 - Use a 4px base spacing scale. Tight spacing belongs inside a group; larger intervals separate sections and distinct ideas.
 - Let section layouts and grids use the available canvas, while keeping paragraph measures controlled for comfortable reading.
@@ -148,7 +148,7 @@ Depth is primarily tonal: background, surface, and card colors establish layers.
 
 ## Motion
 
-Motion is restrained and functional. The desktop content canvas expands to 1680px with fluid gutters; wide timeline and research layouts use more of that space, while paragraphs retain readable line lengths. The portfolio currently uses loader/progress/reveal behavior; avoid adding decorative animation to ordinary cards, buttons, or images. Respect `prefers-reduced-motion`.
+Motion is restrained and functional. The desktop content canvas expands to 1680px with fluid gutters; wide timeline and research layouts use more of that space, while paragraphs retain readable line lengths. The portfolio uses loader/progress/reveal behavior and one intentionally prominent homepage orbit animation requested as part of the hero concept. Keep ordinary cards, buttons, and images still. The orbit and ticker stop when `prefers-reduced-motion` is enabled.
 
 **The Still Surface Rule.** No hover lift, card sway, scale-on-hover, or bounce. Feedback should communicate state without shifting layout.
 
