@@ -18,7 +18,7 @@ colors:
 typography:
   display:
     fontFamily: "Space Grotesk, IBM Plex Sans, sans-serif"
-    fontWeight: 750
+    fontWeight: 700
     lineHeight: 1.08
     letterSpacing: "-0.04em"
   body:
@@ -85,9 +85,9 @@ The palette is dark and cool, with blue reserved for primary actions, active nav
 **Character:** Space Grotesk gives headings a more distinctive geometric voice; IBM Plex Sans keeps longer descriptions and technical detail calm and readable.
 
 ### Hierarchy
-- **Display** (750, clamp 2.7rem–5.35rem, line-height 1.08): page and homepage lead headings.
-- **Headline** (750, clamp 1.65rem–2.55rem, line-height 1.15): section headings.
-- **Title** (650, 1.2rem, line-height 1.2): cards and subsections.
+- **Display** (700, clamp 2.7rem–5.35rem, line-height 1.08): page and homepage lead headings.
+- **Headline** (700, clamp 1.65rem–2.55rem, line-height 1.15): section headings.
+- **Title** (600, 1.2rem, line-height 1.2): cards and subsections.
 - **Body** (400, 1rem, line-height 1.7): paragraphs; keep long-form measures near 65–75 characters per line.
 - **Label** (700, .76rem, letter-spacing .16em): compact section labels and metadata only.
 
