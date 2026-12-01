@@ -131,3 +131,25 @@ The first layout-foundation pass has now addressed the structural findings above
 - Keyboard navigation, contrast, and full accessibility testing remain to be performed against the rendered site.
 
 This implementation pass changes layout and shared navigation behaviour. It does not rewrite portfolio copy, project descriptions, or the underlying page information architecture.
+
+
+## Impeccable-informed implementation follow-up · 1 December 2026
+
+The next refinement pass applies the Impeccable principles of preserving the incumbent visual world, improving hierarchy before decoration, using purposeful depth, and verifying responsive behavior.
+
+### Changes in this pass
+
+- Replaced the generic Inter / unused Playfair Display font loading with a consistent Space Grotesk display and IBM Plex Sans body pairing across all eight pages.
+- Removed gradient-filled heading text and decorative radial hero / feature glows in favor of clear solid-color emphasis.
+- Removed hover lift, image zoom, and translate effects from cards, buttons, article arrows, and the back-to-top control. Hover feedback is limited to color/state changes.
+- Reduced the card radius and removed the default card shadow so borders and tonal surfaces carry the structure.
+- Added first-section top spacing below the fixed mobile navigation, correcting the About page heading overlap identified in the PR review.
+- Added a project-specific design skill at `.agents/skills/portfolio-design/SKILL.md`, adapted to this repository's constraints and the Impeccable workflow.
+
+### Evidence and remaining verification
+
+- Source changes were applied to the open layout-foundation branch.
+- The Impeccable upstream skill and relevant layout / polish guidance were reviewed.
+- No Impeccable CLI detector or browser screenshot command was run in this connector-only editing session.
+- No rendered desktop, tablet, or mobile browser QA has been completed. The viewport checks remain open and must be performed before merging.
+- Existing copy, project facts, Writing placeholder destinations, and profile-image source were not changed.
