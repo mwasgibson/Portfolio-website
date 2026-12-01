@@ -306,8 +306,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 
 /* HOME · ORBITAL PORTRAIT COMPOSITION */
-.orbit-hero{min-height:min(980px,100svh);display:block;padding:calc(var(--nav-height) + 2rem) 0 0;overflow:hidden;isolation:isolate;background:#09090b url("../images/orbit-field.svg") center 42%/cover no-repeat}
-.orbit-backdrop{position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(37,99,235,.13),transparent 38%),linear-gradient(180deg,rgba(9,9,11,.1),#09090b 96%)}
+.orbit-hero{min-height:min(980px,100svh);display:block;padding:calc(var(--nav-height) + 2rem) 0 0;overflow:hidden;isolation:isolate;background-color:var(--background);background-image:url("../images/orbit-field.svg");background-position:center 42%;background-size:cover;background-repeat:no-repeat}
+.orbit-backdrop{position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(9,9,11,.08) 0%,rgba(9,9,11,.04) 58%,#09090b 100%)}
 .orbit-hero-inner{position:relative;display:flex;flex-direction:column;align-items:center}
 .orbit-eyebrow{justify-content:center;margin-bottom:.25rem}
 .orbit-stage{position:relative;display:grid;width:min(100%,900px);min-height:clamp(390px,53vw,650px);place-items:center;isolation:isolate}
