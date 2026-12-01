@@ -356,3 +356,18 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 a.featured-project.project-card-link{display:grid;grid-template-columns:minmax(0,1fr);color:inherit}
 
 @media(prefers-reduced-motion:reduce){.tag-marquee-track{animation:none}}
+
+
+/* Keep the focus marquee below the complete split hero, never beside it. */
+.split-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.split-hero > .hero-wrapper {
+  flex: 1 0 auto;
+}
+.split-hero > .tag-marquee {
+  flex: 0 0 auto;
+  width: 100%;
+}
