@@ -153,3 +153,12 @@ The next refinement pass applies the Impeccable principles of preserving the inc
 - No Impeccable CLI detector or browser screenshot command was run in this connector-only editing session.
 - No rendered desktop, tablet, or mobile browser QA has been completed. The viewport checks remain open and must be performed before merging.
 - Existing copy, project facts, Writing placeholder destinations, and profile-image source were not changed.
+
+
+## Full-width layout refinement · 1 December 2026
+
+The shared desktop container was expanded from 1160px to a fluid layout capped at 1680px. Side gutters now scale with the viewport instead of reserving a large fixed amount of unused space. The responsive breakpoint no longer forces the container back to 980px at 1100px and below. Section headers, featured content, research content, and timeline layouts were widened where their previous caps kept them unnecessarily narrow.
+
+Paragraph widths remain intentionally constrained for readability; the goal is to use the page canvas for layout, grids, and grouped content, not to stretch every text line across the screen. Existing page copy and project details were not changed.
+
+Source-level changes only. Rendered browser checks at wide desktop, standard laptop, tablet, and mobile widths are still required before merging.

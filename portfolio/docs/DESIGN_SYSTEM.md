@@ -32,7 +32,7 @@ rounded:
 spacing:
   base: "4px"
   section: "104px"
-  container: "1160px"
+  container: "1680px"
 ---
 
 # Design System: Gibson.dev Portfolio
@@ -95,11 +95,11 @@ The palette is dark and cool, with blue reserved for primary actions, active nav
 
 ## Layout
 
-- Main container is capped at 1160px with responsive side gutters.
+- Main content container is fluid on desktop, capped at 1680px, with side gutters that scale with the viewport. This lets section grids and project layouts use the available canvas instead of sitting in a narrow central column.
 - Desktop uses a two-column homepage hero, two-column project cards, and context-specific grids for About, Journey, and Contact.
 - Inner pages begin with a clear title or hero, followed by grouped content sections.
 - Use a 4px base spacing scale. Tight spacing belongs inside a group; larger intervals separate sections and distinct ideas.
-- Keep paragraph measure controlled rather than stretching copy across the full viewport.
+- Let section layouts and grids use the available canvas, while keeping paragraph measures controlled for comfortable reading.
 - Responsive layout uses 1100px, 900px, 700px, and 480px thresholds.
 - At 900px and below, desktop navigation gives way to the mobile menu. At narrow widths, split layouts stack and content grids collapse.
 - The About page's first section receives additional top padding on mobile so its title clears the fixed navigation.
@@ -148,7 +148,7 @@ Depth is primarily tonal: background, surface, and card colors establish layers.
 
 ## Motion
 
-Motion is restrained and functional. The portfolio currently uses loader/progress/reveal behavior; avoid adding decorative animation to ordinary cards, buttons, or images. Respect `prefers-reduced-motion`.
+Motion is restrained and functional. The desktop content canvas expands to 1680px with fluid gutters; wide timeline and research layouts use more of that space, while paragraphs retain readable line lengths. The portfolio currently uses loader/progress/reveal behavior; avoid adding decorative animation to ordinary cards, buttons, or images. Respect `prefers-reduced-motion`.
 
 **The Still Surface Rule.** No hover lift, card sway, scale-on-hover, or bounce. Feedback should communicate state without shifting layout.
 
