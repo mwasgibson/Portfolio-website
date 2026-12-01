@@ -81,3 +81,32 @@
 @media (prefers-reduced-motion: reduce) {
   .mobile-menu { transition: none; }
 }
+
+
+/* HOMEPAGE ORBITAL COMPOSITION */
+@media(max-width:900px){
+ .orbit-hero{min-height:auto;padding-top:calc(var(--nav-height) + 1.5rem)}
+ .orbit-stage{min-height:clamp(360px,66vw,540px)}
+ .orbit-portrait{width:clamp(220px,42vw,330px)}
+ .orbit-greeting text{font-size:19px;letter-spacing:4px}
+}
+@media(max-width:700px){
+ .orbit-hero{padding-top:calc(var(--nav-height) + 1.2rem)}
+ .orbit-eyebrow{font-size:.66rem;letter-spacing:.12em}
+ .orbit-stage{min-height:390px;width:calc(100% + 1rem);margin-inline:-.5rem}
+ .orbit-portrait{width:min(66vw,275px)}
+ .orbit-greeting{transform:scale(1.12)}
+ .orbit-greeting text{font-size:17px;letter-spacing:3px}
+ .orbit-ring{width:88%;height:48%}.orbit-ring-two{width:94%;height:38%}
+ .orbit-intro{margin:-1rem auto 1.8rem}
+ .orbit-intro h1{font-size:clamp(1.55rem,7vw,2.15rem)}
+ .orbit-intro .typing-text{min-height:4.2em}
+ .tag-marquee{padding-block:1rem}
+ .tag-marquee-group{gap:1.8rem}
+ .tag-marquee-group span{font-size:.68rem}
+}
+@media(max-width:420px){
+ .orbit-stage{min-height:340px}
+ .orbit-portrait{width:64vw}
+ .orbit-greeting text{font-size:15px;letter-spacing:2.5px}
+}
