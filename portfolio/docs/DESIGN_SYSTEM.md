@@ -1,119 +1,179 @@
-# Existing Visual System
+---
+name: Gibson.dev Portfolio
+description: A restrained, dark engineering portfolio with clear editorial hierarchy and blue-led interaction.
+colors:
+  primary: "#3b82f6"
+  primary-strong: "#2563eb"
+  primary-soft: "rgba(59,130,246,.14)"
+  accent: "#d97706"
+  background: "#09090b"
+  surface: "#111318"
+  surface-raised: "#171a21"
+  card: "#14171e"
+  border: "rgba(255,255,255,.09)"
+  border-strong: "rgba(255,255,255,.15)"
+  text: "#f4f6fb"
+  muted: "#a1a8b5"
+  muted-strong: "#c4cad4"
+typography:
+  display:
+    fontFamily: "Space Grotesk, IBM Plex Sans, sans-serif"
+    fontWeight: 700
+    lineHeight: 1.08
+    letterSpacing: "-0.04em"
+  body:
+    fontFamily: "IBM Plex Sans, system-ui, sans-serif"
+    fontWeight: 400
+    lineHeight: 1.7
+rounded:
+  control: "12px"
+  card: "16px"
+  feature: "24px"
+spacing:
+  base: "4px"
+  section: "104px"
+  container: "1160px"
+---
 
-> Baseline documentation only. This describes the current implementation; it is not a proposed redesign.
->
-> Reviewed: 25 November 2026
-> Source snapshot: `portfolio/runtime-and-responsive-fix` (the head branch of PR #18)
-> Scope: the eight static portfolio pages and their shared CSS/animation assets.
+# Design System: Gibson.dev Portfolio
 
-## 1. Visual direction
+## Overview
 
-The implementation reads as a dark, modern software-engineering and AI portfolio. Its visual language combines a near-black canvas, blue interactive accents, restrained orange highlights, muted supporting text, rounded cards, subtle borders, and hover elevation. Some sections use translucent/glass-like surfaces and blurred background decoration.
+**Creative North Star: The Engineering Fieldnote.**
 
-The source contains an earlier design note with a different palette. The values below are taken from the active CSS custom properties, not that older note.
+The portfolio should feel like a carefully composed record of real engineering work: confident, technical, legible, and personal without looking like a generic SaaS landing page. The work itself leads. The interface gives projects, research, and writing room to breathe, then uses a consistent navigation and typographic system to connect the eight pages.
 
-## 2. Colour tokens
+**Visitor mode:** Experience. Visitors are exploring the engineer's work and deciding whether the projects, thinking, and approach are relevant to them. The first viewport should establish identity and direction; the rest of the page should make the work easy to inspect.
 
-| Token | Implemented value | Observed role |
-|---|---|---|
-| `--primary` | `#1D4ED8` | Main blue accent, links, emphasis, primary actions |
-| `--primary-dark` | `#1E40AF` | Darker primary-action hover |
-| `--accent` | `#D97706` | Secondary warm accent, including loader gradient |
-| `--background` | `#09090B` | Main page background |
-| `--surface` | `#111827` | Navigation/menu and secondary surfaces |
-| `--surface-light` | `#1F2937` | Lighter surface token |
-| `--card` | `#18181B` | Card backgrounds |
-| `--border` | `rgba(255,255,255,.08)` | Low-contrast borders |
-| `--text` | `#F9FAFB` | Main foreground text |
-| `--muted` | `#9CA3AF` | Paragraph and secondary text |
-| `--success` | `#22C55E` | Success state token |
-| `--danger` | `#EF4444` | Error/danger state token |
+**Key characteristics**
+- Dark, slightly blue-tinted surfaces with one clear blue action color and a restrained amber accent.
+- Expressive display typography paired with readable body text.
+- Clear hierarchy and deliberate changes in section density.
+- Quiet components: borders and tonal surfaces do the structural work; motion does not.
+- The existing page copy and project facts remain authoritative.
 
-Additional literal colours occur in component rules, including white, near-black, slate grey, and blue variants. The token list above is the canonical palette currently declared in `:root`; it does not imply every literal colour has been consolidated.
+## Colors
 
-## 3. Typography
+The palette is dark and cool, with blue reserved for primary actions, active navigation, links, and focused emphasis. Amber is a small secondary signal, not a competing accent.
 
-- Main family: Inter, loaded from Google Fonts with weights 300–800.
-- Global heading scale in `style.css`: H1 4.8rem / 1.05 / weight 800; H2 3rem / weight 700; H3 1.5rem / weight 600; H4 1.15rem.
-- Body line-height: 1.7.
-- Paragraphs use the muted text token.
-- Eyebrows, tags, and small labels use uppercase styling and letter spacing where defined.
-- Playfair Display is also requested by some pages, but the shared stylesheet does not currently assign it to a selector. It is therefore a loaded font, not an established applied type role.
+### Primary
+- **Signal Blue** (`#3b82f6`): primary accent for links, active states, and supporting emphasis.
+- **Action Blue** (`#2563eb`): primary button surface and high-priority actions.
+- **Soft Blue** (`rgba(59,130,246,.14)`): subtle tag and selected-state backgrounds.
 
-## 4. Layout and spacing
+### Secondary
+- **Workbench Amber** (`#d97706`): restrained labels and small status accents.
 
-- Main content width: `min(1200px, 92%)`, centred.
-- Default section vertical padding: 120px.
-- Section headers use a large bottom margin (70px).
-- Grid utilities provide two-, three-, and four-column layouts with a 35px gap.
-- The common card uses 35px padding, an 18px radius, a subtle border, and a dark card surface.
-- Some specialised card rules use 20–24px radii and their own padding.
-- The homepage and detail pages use a mixture of shared utility classes and page-specific class names.
+### Neutral
+- **Night Canvas** (`#09090b`): main page background.
+- **Graphite Surface** (`#111318`): navigation and secondary regions.
+- **Raised Graphite** (`#171a21`): controls and raised panels.
+- **Carbon Card** (`#14171e`): content surfaces.
+- **Quiet Border** (`rgba(255,255,255,.09)`): standard component boundary.
+- **Strong Border** (`rgba(255,255,255,.15)`): visible control and focus-adjacent boundary.
+- **Primary Ink** (`#f4f6fb`): headings and primary text.
+- **Secondary Ink** (`#a1a8b5`): body and supporting text.
+- **Emphasised Secondary Ink** (`#c4cad4`): labels and secondary emphasis.
 
-## 5. Components and recurring patterns
+**The One Accent Rule.** Blue carries interaction and hierarchy. Amber is never used for a second primary action on the same view.
+
+## Typography
+
+**Display Font:** Space Grotesk (sans-serif fallback)
+**Body Font:** IBM Plex Sans (system sans-serif fallback)
+
+**Character:** Space Grotesk gives headings a more distinctive geometric voice; IBM Plex Sans keeps longer descriptions and technical detail calm and readable.
+
+### Hierarchy
+- **Display** (700, clamp 2.7rem–5.35rem, line-height 1.08): page and homepage lead headings.
+- **Headline** (700, clamp 1.65rem–2.55rem, line-height 1.15): section headings.
+- **Title** (600, 1.2rem, line-height 1.2): cards and subsections.
+- **Body** (400, 1rem, line-height 1.7): paragraphs; keep long-form measures near 65–75 characters per line.
+- **Label** (700, .76rem, letter-spacing .16em): compact section labels and metadata only.
+
+**The Two Voice Rule.** Space Grotesk is for headings; IBM Plex Sans is for everything designed to be read continuously. Do not add a third font without a specific content role.
+
+## Layout
+
+- Main container is capped at 1160px with responsive side gutters.
+- Desktop uses a two-column homepage hero, two-column project cards, and context-specific grids for About, Journey, and Contact.
+- Inner pages begin with a clear title or hero, followed by grouped content sections.
+- Use a 4px base spacing scale. Tight spacing belongs inside a group; larger intervals separate sections and distinct ideas.
+- Keep paragraph measure controlled rather than stretching copy across the full viewport.
+- Responsive layout uses 1100px, 900px, 700px, and 480px thresholds.
+- At 900px and below, desktop navigation gives way to the mobile menu. At narrow widths, split layouts stack and content grids collapse.
+- The About page's first section receives additional top padding on mobile so its title clears the fixed navigation.
+
+**The Reading Order Rule.** Preserve the DOM reading order when columns stack or images move. The visual hierarchy must not create a different keyboard or screen-reader sequence.
+
+## Elevation & Depth
+
+Depth is primarily tonal: background, surface, and card colors establish layers. Borders separate components. Shadows are reserved for floating navigation or controls that genuinely sit above page content. Cards do not need both a strong border and a large shadow.
+
+## Shapes
+
+- Cards use a restrained 16px radius.
+- Controls use a 12px radius.
+- Larger image frames may use 24px corners.
+- Tags use a pill shape because they represent compact metadata, not large content containers.
+- Borders are subtle but visible against the dark canvas.
+
+## Components
 
 ### Navigation
-A fixed, full-width navigation bar sits above the page. Its scrolled state uses a translucent dark background, backdrop blur, and a subtle bottom border. Desktop links use muted text, a blue underline interaction, and a brighter active state. A separate mobile menu is present in most page templates.
+- Fixed translucent dark bar with a consistent eight-page destination set.
+- Active route is identified by text color and a simple underline.
+- Mobile navigation is controlled by a labelled button with an expanded state.
+- The menu closes on outside click, Escape, and link activation.
 
-### Hero sections
-Pages use a large introductory heading, supporting paragraph, and, where relevant, eyebrow labels, tags, imagery, or action buttons. The homepage uses a split hero concept; inner pages use several different hero wrappers.
+### Buttons
+- Primary actions use Action Blue with white text and a minimum 48px height.
+- Secondary actions use a quiet surface and visible border.
+- Hover feedback may adjust color, but must not move, scale, or bounce the control.
+- Keyboard focus remains obvious with a high-contrast outline.
 
-### Cards and content grids
-Dark cards with fine borders and rounded corners are used for projects, research, skills, timeline entries, writing, and contact information. Hover states generally lift cards and strengthen the border or shadow.
+### Cards
+- Use cards when they group a genuinely related set of information, not as the default wrapper for every section.
+- Cards use a flat tonal surface, subtle border, and consistent internal padding.
+- Do not nest cards or add decorative icon tiles by default.
 
-### Buttons and links
-Primary buttons use the blue token and white text. Secondary buttons use a subtle border and foreground text. Both use rounded corners and short hover transitions.
+### Forms
+- Labels remain visible and associated with their controls.
+- Inputs use a darker inset surface, clear border, and visible focus treatment.
+- Error and success states must be distinguishable without relying on color alone.
 
-### Footer
-The page footer uses a darker surface, a top border, and repeated identity/role information.
+### Images
+- Use verified local assets with explicit aspect ratios and useful alt text.
+- Do not invent or substitute profile imagery. Confirm an asset path before changing it.
 
-### Utility overlays
-The site includes a loading overlay, top progress indicator, and back-to-top control. Their presence is part of the current implementation, not a recommendation to retain or remove them.
+## Motion
 
-## 6. Motion
+Motion is restrained and functional. The portfolio currently uses loader/progress/reveal behavior; avoid adding decorative animation to ordinary cards, buttons, or images. Respect `prefers-reduced-motion`.
 
-- Shared transition token: `.35s ease`.
-- Cards, buttons, images, and selected content blocks use hover transforms.
-- `animations.css` contains fade, scale, float, glow, loader, and reveal animation definitions.
-- The JavaScript animation layer adds reveal behaviour to selected content elements.
-- Reduced-motion handling is present in the animation and responsive stylesheets.
+**The Still Surface Rule.** No hover lift, card sway, scale-on-hover, or bounce. Feedback should communicate state without shifting layout.
 
-## 7. Responsive rules
+## Do's and Don'ts
 
-The responsive stylesheet uses these maximum-width breakpoints:
+- Do preserve the existing portfolio copy, project descriptions, and page information architecture unless content changes are explicitly requested.
+- Do use shared styles and current HTML classes before introducing one-off page overrides.
+- Do check wide, intermediate, tablet, and narrow layouts.
+- Do verify text contrast, keyboard focus, touch target size, and reduced-motion behavior.
+- Do keep the visual system specific to engineering work and the actual projects.
+- Don't add gradients to heading text, decorative glows, gratuitous glass blur, or motion for its own sake.
+- Don't use Inter or Playfair Display as defaults; use the approved Space Grotesk and IBM Plex Sans pairing.
+- Don't make every content group a card.
+- Don't change factual copy, project claims, placeholder destinations, or image sources as part of a visual-only pass.
 
-- 1200px
-- 992px
-- 768px
-- 576px
-- 420px
+## Design workflow
 
-It adjusts the legacy grid, hero, navigation, button, card, and typography selectors. The stylesheet also includes reduced-motion rules.
+The project-specific design skill lives at `.agents/skills/portfolio-design/SKILL.md`. It adapts the workflow from [Impeccable](https://github.com/pbakaus/impeccable): inspect the incumbent system, decide whether the task is refinement or redesign, state the hierarchy and layout thesis, make the smallest shared-system change that solves the issue, and verify the rendered experience at its supported sizes.
 
-Important implementation note: several selectors targeted by the responsive stylesheet belong to the older class vocabulary. The current page markup uses a number of different page-specific class names. See [the baseline critique](DESIGN_CRITIQUE.md) for the impact.
+Use the Impeccable CLI and browser capture tools when they are installed and available. Never claim a detector scan, screenshot review, or browser QA was completed unless it actually ran. The project skill is the operational checklist; this document remains the source of truth for the portfolio's actual visual tokens and components.
 
-## 8. Page structure
+## Maintenance
 
-The portfolio currently contains eight static pages:
-
-- Home
-- About
-- Projects
-- Research
-- Writing
-- Journey
-- Resume
-- Contact
-
-The pages share a visual foundation, but they do not all use identical navigation or the same hero/content class structure.
-
-## 9. Source of truth and maintenance rules
-
-For the current implementation, use these sources when checking the design:
-
-1. `portfolio/assets/css/style.css` for base tokens, typography, components, and layout rules.
-2. `portfolio/assets/css/responsive.css` for breakpoint and reduced-motion rules.
-3. `portfolio/assets/css/animations.css` and `portfolio/assets/js/animations.js` for motion behaviour.
-4. The individual HTML files for the actual component and page structure.
-
-When the visual system is intentionally changed later, update this document to match the shipped implementation. Do not treat the values in the former short design note as active tokens unless the CSS is changed to use them.
+1. Treat the eight HTML pages as the source of truth for content and structure.
+2. Treat `style.css` and `responsive.css` as the source of truth for shared visual implementation.
+3. Update this document when active tokens, typography, layout, or components change.
+4. Keep changes shared and deliberate; avoid page-specific overrides unless the page genuinely has a unique structure.
+5. Verify desktop, intermediate, tablet, and mobile rendering before merging design work.

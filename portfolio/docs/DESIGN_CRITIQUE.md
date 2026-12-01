@@ -109,3 +109,47 @@ The root variables provide a useful starting point, but component styles also co
 7. Run accessibility, contrast, keyboard, and performance checks against the rendered site.
 
 No items in this list have been implemented by this review.
+
+
+## Implementation follow-up · 26 November 2026
+
+The first layout-foundation pass has now addressed the structural findings above:
+
+- Rebuilt the shared stylesheet around the classes used by the current eight HTML pages.
+- Replaced the legacy responsive selectors with rules for the current hero, about, journey, project, research, writing, contact, and navigation layouts.
+- Added explicit styles for all 62 classes found in the page markup. A source-level audit currently finds no markup classes without a matching CSS selector.
+- Standardised all eight desktop and mobile navigation menus, including the Resume destination and the active-page state.
+- Added a mobile menu control to the Resume page, which previously had no mobile navigation control.
+- Improved mobile-menu interaction with accessible labels, expanded-state updates, outside-click closing, Escape-key closing, and close-on-navigation.
+- Updated the visual-system documentation to reflect the new active tokens and layout rules.
+
+### Still outstanding
+
+- The site has not yet been reviewed in a rendered browser at desktop, tablet, and mobile widths. Source-level checks do not prove the absence of visual defects.
+- The four Writing article links still use placeholder destinations. This is intentionally left untouched because it requires content decisions.
+- The About page profile image source still needs a separate asset-path check.
+- Keyboard navigation, contrast, and full accessibility testing remain to be performed against the rendered site.
+
+This implementation pass changes layout and shared navigation behaviour. It does not rewrite portfolio copy, project descriptions, or the underlying page information architecture.
+
+
+## Impeccable-informed implementation follow-up · 1 December 2026
+
+The next refinement pass applies the Impeccable principles of preserving the incumbent visual world, improving hierarchy before decoration, using purposeful depth, and verifying responsive behavior.
+
+### Changes in this pass
+
+- Replaced the generic Inter / unused Playfair Display font loading with a consistent Space Grotesk display and IBM Plex Sans body pairing across all eight pages.
+- Removed gradient-filled heading text and decorative radial hero / feature glows in favor of clear solid-color emphasis.
+- Removed hover lift, image zoom, and translate effects from cards, buttons, article arrows, and the back-to-top control. Hover feedback is limited to color/state changes.
+- Reduced the card radius and removed the default card shadow so borders and tonal surfaces carry the structure.
+- Added first-section top spacing below the fixed mobile navigation, correcting the About page heading overlap identified in the PR review.
+- Added a project-specific design skill at `.agents/skills/portfolio-design/SKILL.md`, adapted to this repository's constraints and the Impeccable workflow.
+
+### Evidence and remaining verification
+
+- Source changes were applied to the open layout-foundation branch.
+- The Impeccable upstream skill and relevant layout / polish guidance were reviewed.
+- No Impeccable CLI detector or browser screenshot command was run in this connector-only editing session.
+- No rendered desktop, tablet, or mobile browser QA has been completed. The viewport checks remain open and must be performed before merging.
+- Existing copy, project facts, Writing placeholder destinations, and profile-image source were not changed.

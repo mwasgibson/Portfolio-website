@@ -13,7 +13,11 @@
         Gibson Muiruri Mwangi
     </title>
 
-    <meta name="description" content="Software engineer building AI systems, cybersecurity tools, and research-driven software. Explore my projects, work, and technical interests.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400..700&family=Space+Grotesk:wght@500..700&display=swap" rel="stylesheet">
+<meta name="description" content="Software engineer building AI systems, cybersecurity tools, and research-driven software. Explore my projects, work, and technical interests.">
 
     <link
         rel="preconnect"
@@ -23,12 +27,6 @@
         rel="preconnect"
         href="https://fonts.gstatic.com"
         crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap&display=swap" rel="stylesheet">    
 
     <link
         rel="stylesheet"
@@ -45,7 +43,7 @@
 
 
 <body>
-    <button id="backToTop">
+    <button id="backToTop" type="button" aria-label="Back to top">
 
     ↑
 
@@ -92,14 +90,12 @@
                 <li><a href="research.html">Research</a></li>
                 <li><a href="writing.html">Writing</a></li>
                 <li><a href="journey.html">Journey</a></li>
-                <li><a href="contact.html">Contact</a></li>
                 <li><a href="resume.html">Resume</a></li>
+                <li><a href="contact.html">Contact</a></li>
 
             </ul>
 
-            <button
-                class="mobile-menu-btn"
-                id="mobileMenuBtn">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
 
                 ☰
 
@@ -113,12 +109,13 @@
         class="mobile-menu"
         id="mobileMenu">
 
-        <a href="index.html">Home</a>
+        <a href="index.html" aria-current="page">Home</a>
         <a href="about.html">About</a>
         <a href="projects.html">Projects</a>
         <a href="research.html">Research</a>
         <a href="writing.html">Writing</a>
         <a href="journey.html">Journey</a>
+        <a href="resume.html">Resume</a>
         <a href="contact.html">Contact</a>
 
     </div>
